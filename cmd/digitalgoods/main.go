@@ -327,7 +327,7 @@ func (s *Shop) frontendErr(err error, message string) http.Handler {
 			Message:      message,
 		})
 
-		if err != nil {
+		if err != nil && !strings.Contains(err.Error(), "no rows in result set") {
 			log.Printf("frontend error: %s", err)
 			ntfysh.Publish(ntfyshLog, "digitalgoods error", err.Error())
 		}
