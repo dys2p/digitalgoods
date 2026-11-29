@@ -4,8 +4,6 @@ import (
 	"embed"
 	"fmt"
 	"html/template"
-	"os"
-	"path/filepath"
 	"strings"
 
 	"github.com/dys2p/digitalgoods"
@@ -47,7 +45,6 @@ func parse(fn ...string) *template.Template {
 		},
 	})
 	t = template.Must(t.ParseFS(Files, fn...))
-	t = template.Must(t.ParseGlob(filepath.Join(os.Getenv("CONFIGURATION_DIRECTORY"), "*.html")))
 	return t
 }
 
