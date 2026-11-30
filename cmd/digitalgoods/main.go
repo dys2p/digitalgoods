@@ -1,6 +1,7 @@
 package main
 
 import (
+	"crypto/ed25519"
 	"database/sql"
 	"encoding/csv"
 	"errors"
@@ -46,6 +47,7 @@ import (
 )
 
 type Shop struct {
+	APIUsers         map[string]ed25519.PublicKey
 	Btcpay           btcpay.Store
 	Customers        map[string]digitalgoods.Customer // key: url secret
 	CustomerSessions *scs.SessionManager
@@ -262,6 +264,11 @@ func (s *Shop) ListenAndServe() {
 	defer shutdownCust()
 
 	log.Println("listening to port 9002")
+
+	// api
+
+	shutdownAPI := httputil.ListenAndServe(":9004", s.MakeAPIHandler(), stop)
+	defer shutdownAPI()
 
 	// staff http server
 

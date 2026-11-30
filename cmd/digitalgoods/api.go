@@ -1,0 +1,164 @@
+package main
+
+import (
+	"bytes"
+	"crypto/ed25519"
+	"encoding/base64"
+	"encoding/json/v2"
+	"io"
+	"net/http"
+	"strconv"
+	"time"
+)
+
+const redacted = "redacted" // redacted payload value
+
+type HistoryItem struct {
+	Date    string `json:"date"`    // YYYY-MM-DD
+	Nonce   string `json:"nonce"`   // must be unique for all oders (not just for variant)
+	Variant string `json:"variant"` // product id
+	Payload string `json:"payload"` // becomes redacted after a few days
+}
+
+func (s *Shop) MakeAPIHandler() http.HandlerFunc {
+	var mux = http.NewServeMux()
+	mux.HandleFunc("GET  /v1/demo/balance", s.DemoBalance)
+	mux.HandleFunc("GET  /v1/demo/history", s.DemoHistory)
+	mux.HandleFunc("POST /v1/demo/order/{product}/{nonce}", s.DemoOrder)
+	//mux.HandleFunc("GET  /v1/live/balance", s.LiveBalance)
+	//mux.HandleFunc("GET  /v1/live/history", s.LiveHistory)
+	//mux.HandleFunc("POST /v1/live/order/{product}/{nonce}", s.LiveOrder)
+
+	return func(w http.ResponseWriter, r *http.Request) {
+		if r.RequestURI == "" {
+			w.WriteHeader(http.StatusBadRequest)
+			w.Write([]byte("RequestURI empty, maybe running in test mode?"))
+			return
+		}
+
+		var username = r.Header.Get("X-User")
+		if len(username) == 0 || len(username) > 64 {
+			w.WriteHeader(http.StatusUnauthorized)
+			w.Write([]byte("X-User header missing or too long"))
+			return
+		}
+
+		var tsHeader = r.Header.Get("X-Timestamp")
+		if len(tsHeader) != 10 {
+			w.WriteHeader(http.StatusUnauthorized)
+			w.Write([]byte("X-Timestamp header must be 10 characters long"))
+			return
+		}
+
+		ts, err := strconv.ParseInt(tsHeader, 10, 64)
+		if err != nil {
+			w.WriteHeader(http.StatusBadRequest)
+			w.Write([]byte("X-Timestamp header must be a number"))
+			return
+		}
+
+		var sigHeader = r.Header.Get("X-Signature")
+		if len(sigHeader) != 88 { // 64 bytes base64
+			w.WriteHeader(http.StatusUnauthorized)
+			w.Write([]byte("X-Signature header must be base64-encoded and 88 characters long"))
+			return
+		}
+
+		sig, err := base64.StdEncoding.DecodeString(sigHeader)
+		if err != nil {
+			w.WriteHeader(http.StatusBadRequest)
+			w.Write([]byte("X-Signature header base64 could not be decoded"))
+			return
+		}
+		if len(sig) != 64 {
+			w.WriteHeader(http.StatusBadRequest)
+			w.Write([]byte("X-Signature has wrong size after base64 decoding"))
+			return
+		}
+
+		body, err := io.ReadAll(r.Body)
+		if err != nil {
+			w.WriteHeader(http.StatusInternalServerError)
+			return
+		}
+
+		pubkey, ok := s.APIUsers[username]
+		if !ok || len(pubkey) != 32 { // public key is 32 bytes
+			w.WriteHeader(http.StatusUnauthorized)
+			w.Write([]byte("X-Signature could not be verified")) // same error as below, don't leak if username exists
+			return
+		}
+
+		// use r.RequestURI (raw line sent by client)
+		if !ed25519.Verify(pubkey, []byte(tsHeader+"\n"+r.Method+"\n"+r.RequestURI+"\n"+string(body)), sig) {
+			w.WriteHeader(http.StatusUnauthorized)
+			w.Write([]byte("X-Signature could not be verified"))
+			return
+		}
+
+		if ts+300 < time.Now().Unix() {
+			w.WriteHeader(http.StatusUnauthorized)
+			w.Write([]byte("X-Timestamp is too old"))
+			return
+		}
+
+		r.Body = io.NopCloser(bytes.NewReader(body))
+		mux.ServeHTTP(w, r)
+	}
+}
+
+var demoHistory = []HistoryItem{
+	{
+		Date:    "2026-11-01",
+		Nonce:   "1",
+		Variant: "mullvad6",
+		Payload: redacted,
+	},
+	{
+		Date:    "2026-11-28",
+		Nonce:   "2",
+		Variant: "mullvad6",
+		Payload: "34CD-56EF-78GH-12AB",
+	},
+	{
+		Date:    "2026-11-28",
+		Nonce:   "3",
+		Variant: "mullvad6",
+		Payload: "56EF-78GH-12AB-34CD",
+	},
+}
+
+func (s *Shop) DemoBalance(w http.ResponseWriter, r *http.Request) {
+	w.Write([]byte("4200"))
+}
+
+func (s *Shop) DemoHistory(w http.ResponseWriter, r *http.Request) {
+	json.MarshalWrite(w, demoHistory)
+}
+
+func (s *Shop) DemoOrder(w http.ResponseWriter, r *http.Request) {
+	nonce := r.PathValue("nonce")
+	product := r.PathValue("product")
+
+	// limit to mullvad6 at the moment
+	if product != "mullvad6" {
+		w.WriteHeader(http.StatusNotFound)
+		w.Write([]byte("product not found"))
+		return
+	}
+
+	for _, item := range demoHistory {
+		if item.Nonce == nonce {
+			if item.Payload == redacted {
+				w.WriteHeader(http.StatusConflict)
+				w.Write([]byte("nonce already used, but payload has since been removed"))
+				return
+			} else {
+				w.Write([]byte(item.Payload))
+				return
+			}
+		}
+	}
+
+	w.Write([]byte("78GH-12AB-34CD-56EF"))
+}

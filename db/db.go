@@ -82,6 +82,17 @@ func OpenDB() (*DB, error) {
 			countrycode    text not null,
 			b2bvatid       text not null
 		);
+		create table if not exists api_customer (
+			id      text primary key,
+			balance int  not null
+		);
+		create table if not exists api_history (
+			date    text not null,
+			nonce   text not null,
+			variant text not null,
+			payload text not null,
+			price   int  not null
+		);
 	`)
 	if err != nil {
 		return nil, err
