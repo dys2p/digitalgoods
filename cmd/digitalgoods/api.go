@@ -140,8 +140,8 @@ func (s *Shop) DemoOrder(w http.ResponseWriter, r *http.Request) {
 	nonce := r.PathValue("nonce")
 	product := r.PathValue("product")
 
-	// limit to mullvad6 at the moment
-	if product != "mullvad6" {
+	// limit to mullvad at the moment
+	if product != "mullvad6" && product != "mullvad12" {
 		w.WriteHeader(http.StatusNotFound)
 		w.Write([]byte("product not found"))
 		return
