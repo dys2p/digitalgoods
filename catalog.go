@@ -39,47 +39,47 @@ func init() {
 }
 
 var messageKeyToIndex = map[string]int{
-	"%.2f":     146,
-	"%.2f EUR": 147,
+	"%.2f":     148,
+	"%.2f EUR": 149,
 	"A payment is on the way, but we're still waiting for the required amount of confirmations on the blockchain.": 1,
-	"Account holder":            152,
-	"Address":                   107,
-	"All Services and Projects": 123,
-	"Amount":                    144,
-	"As soon as your payment arrives, your voucher codes are shown. In the unlikely case that your goods have become sold out in the meantime, your codes will appear as soon as they are back in stock.": 100,
+	"Account holder":            154,
+	"Address":                   109,
+	"All Services and Projects": 125,
+	"Amount":                    146,
+	"As soon as your payment arrives, your voucher codes are shown. In the unlikely case that your goods have become sold out in the meantime, your codes will appear as soon as they are back in stock.": 102,
 	"Australian dollars":                51,
 	"Austria":                           15,
-	"BIC":                               154,
+	"BIC":                               156,
 	"Bank Transfer to our SEPA Account": 50,
-	"Bank name":                         155,
+	"Bank name":                         157,
 	"Belgium":                           16,
-	"Bookmark this page or save its address in another way. You will need it to access your goods.": 97,
+	"Bookmark this page or save its address in another way. You will need it to access your goods.": 99,
 	"Bookmark your order. You will need it to access your goods.":                                   74,
 	"Bulgaria":      17,
 	"Bulgarian lev": 52,
 	"Buy":           90,
 	"Buy coupons, voucher codes and gift cards for privacy services and pay anonymously with Monero, Bitcoin or cash letter. SEPA Bank transfer is also available.": 70,
 	"Canadian dollars":              53,
-	"Cancellation Policy":           118,
+	"Cancellation Policy":           120,
 	"Cash":                          49,
-	"Cash by mail in 18 currencies": 119,
+	"Cash by mail in 18 currencies": 121,
 	"Cash in Foreign Currency":      48,
 	"Cash: Send cash (we accept 20 currencies) to our office in Germany. We shred the letter after processing.": 78,
 	"Chinese renminbi": 55,
-	"Click to copy":    98,
-	"Contact & News":   130,
-	"Contact us":       131,
+	"Click to copy":    100,
+	"Contact & News":   132,
+	"Contact us":       133,
 	"Country options are limited by your IP address and browser language.": 89,
 	"Croatia":               30,
-	"Currency":              145,
-	"Current deletion date": 94,
+	"Currency":              147,
+	"Current deletion date": 96,
 	"Cyprus":                19,
 	"Czech koruna":          56,
 	"Czechia":               20,
 	"Danish krone":          57,
 	"Denmark":               22,
-	"Digital Goods":         125,
-	"Email":                 106,
+	"Digital Goods":         127,
+	"Email":                 108,
 	"Enter the quantity and press „Buy“.":                             73,
 	"Error displaying website. Please try again later.":               9,
 	"Error getting stock from database. Please try again later.":      8,
@@ -92,30 +92,30 @@ var messageKeyToIndex = map[string]int{
 	"France":           26,
 	"Georgia (Europe)": 28,
 	"Germany":          21,
-	"Get notified when your payment arrives and your voucher codes are shown. The notification will not contain the order number or the link. Your contact information will be deleted afterwards.": 103,
-	"Got an idea or found an error? Drop us a note!": 136,
+	"Get notified when your payment arrives and your voucher codes are shown. The notification will not contain the order number or the link. Your contact information will be deleted afterwards.": 105,
+	"Got an idea or found an error? Drop us a note!": 138,
 	"Greece":          29,
 	"Hungary":         31,
-	"IBAN":            153,
+	"IBAN":            155,
 	"Icelandic króna": 59,
-	"If you are sending coins, please stick them down firmly. Otherwise they will be pressed out during transport.":                                                                                   148,
-	"If you use TOR or a VPN: The payment options displayed depend on the country of your IP address. In addition, PayPal blocks some TOR exit nodes. In that case, try „New Circuit for this Site“.": 150,
+	"If you are sending coins, please stick them down firmly. Otherwise they will be pressed out during transport.":                                                                                   150,
+	"If you use TOR or a VPN: The payment options displayed depend on the country of your IP address. In addition, PayPal blocks some TOR exit nodes. In that case, try „New Circuit for this Site“.": 152,
 	"Ireland":      32,
 	"Italy":        33,
 	"Japanese yen": 60,
-	"JavaScript is disabled in your browser. In order to receive updates on your order, please reload this page from time to time.": 95,
+	"JavaScript is disabled in your browser. In order to receive updates on your order, please reload this page from time to time.": 97,
 	"Latvia":       36,
-	"Legal":        114,
-	"Legal Notice": 117,
+	"Legal":        116,
+	"Legal Notice": 119,
 	"Lithuania":    34,
-	"Local Store":  124,
+	"Local Store":  126,
 	"Luxembourg":   35,
-	"Make a bank transfer to our German SEPA (Single Euro Payments Area) bank account. We check for new incoming payments manually every day. We will see your name and account number on our bank statement. If your bank account is outside the Single Euro Payments Area, please pay any fees yourself by selecting the „OUR“ fee option.": 151,
+	"Make a bank transfer to our German SEPA (Single Euro Payments Area) bank account. We check for new incoming payments manually every day. We will see your name and account number on our bank statement. If your bank account is outside the Single Euro Payments Area, please pay any fees yourself by selecting the „OUR“ fee option.": 153,
 	"Malta":              39,
-	"Message from store": 93,
-	"Mon+Thu 2pm-6pm":    133,
+	"Message from store": 95,
+	"Mon+Thu 2pm-6pm":    135,
 	"Monero (XMR) or Bitcoin (BTC): Your voucher codes are shown as soon as your payment is confirmed on the blockchain.": 77,
-	"Monero and Bitcoin":       120,
+	"Monero and Bitcoin":       122,
 	"Monero or Bitcoin":        47,
 	"Montenegro":               37,
 	"Netherlands":              40,
@@ -123,83 +123,85 @@ var messageKeyToIndex = map[string]int{
 	"New Israeli shekel (NIS)": 61,
 	"New Taiwan dollars":       68,
 	"New Zealand dollars":      63,
-	"New website address, everything else stays the same.": 122,
+	"New website address, everything else stays the same.": 124,
 	"North Macedonia":           38,
 	"Norwegian krone":           62,
 	"Not in the European Union": 85,
-	"Online printing":           128,
-	"Online shop":               126,
-	"Opening hours":             132,
+	"Online printing":           130,
+	"Online shop":               128,
+	"Opening hours":             134,
 	"Optional: Get notified by email or ntfy.sh when your payment arrives.": 80,
-	"Optional: Get notified when your payment arrives":                      102,
-	"Or scan the EPC QR code:":                                              157,
-	"Order":                                                                 91,
-	"Order Service":                                                         127,
+	"Optional: Get notified when your payment arrives":                      104,
+	"Or scan the EPC QR code:":                                              159,
+	"Order":                                                                 93,
+	"Order Service":                                                         129,
 	"Order with a few clicks. Pay with Monero, Bitcoin, cash in 20 currencies, or SEPA Bank transfer.": 71,
 	"Our service thinks that you are a bot. If you are not, please contact us.":                        10,
-	"Overall Sum": 112,
-	"Pay":         138,
-	"Pay the specified amount in one of the following currencies.": 142,
-	"Pay with Monero (XMR) or Bitcoin (BTC). The full amount must be paid with a single transaction to the given address within 60 minutes. If your payment arrives too late, we have to confirm it manually. If in doubt, please contact us.": 137,
-	"Pay with Monero or Bitcoin": 139,
+	"Overall Sum": 114,
+	"Pay":         140,
+	"Pay the specified amount in one of the following currencies.": 144,
+	"Pay with Monero (XMR) or Bitcoin (BTC). The full amount must be paid with a single transaction to the given address within 60 minutes. If your payment arrives too late, we have to confirm it manually. If in doubt, please contact us.": 139,
+	"Pay with Monero or Bitcoin": 141,
 	"Pay your order.":            75,
-	"Pay your order. Unpaid orders are deleted after 30 days.": 99,
-	"Payment":            101,
+	"Pay your order. Unpaid orders are deleted after 30 days.": 101,
+	"Payment":            103,
 	"Payment processing": 5,
-	"Please include a note with this order number":                                            141,
+	"Please include a note with this order number":                                            143,
 	"Please select some products.":                                                            82,
 	"Please select your country of residence.":                                                88,
-	"Please send undamaged banknotes only and round up if necessary. We do not accept coins.": 143,
+	"Please send undamaged banknotes only and round up if necessary. We do not accept coins.": 145,
 	"Poland":         41,
 	"Polish złoty":   64,
 	"Portugal":       42,
 	"Pound sterling": 58,
-	"Privacy policy": 116,
+	"Privacy policy": 118,
 	"Read more":      72,
-	"Reference":      156,
+	"Reference":      158,
 	"Romania":        43,
 	"Romanian leu":   65,
 	"SEPA (Single Euro Payments Area) bank transfer to our German bank account. We manually check for new payments every day.": 79,
-	"SEPA bank transfer":              121,
-	"Save":                            108,
-	"See here for short-term changes": 135,
-	"Select":                          105,
-	"Select notification method":      104,
-	"Send cash in an insured letter or package to our store address in Germany. After we take out the money, we shred the letter. Please check the cash shipment limits of your postal company (e. g. Deutsche Post „Einschreiben Wert“ up to 100 Euros within Germany, DHL Parcel up to 500 Euros). Send it to:": 140,
+	"SEPA bank transfer":              123,
+	"Save":                            110,
+	"See here for short-term changes": 137,
+	"Select":                          107,
+	"Select notification method":      106,
+	"Send cash in an insured letter or package to our store address in Germany. After we take out the money, we shred the letter. Please check the cash shipment limits of your postal company (e. g. Deutsche Post „Einschreiben Wert“ up to 100 Euros within Germany, DHL Parcel up to 500 Euros). Send it to:": 142,
 	"Serbian dinar":                  66,
-	"Show prices and delivery dates": 113,
+	"Show prices and delivery dates": 115,
 	"Slovakia":                       46,
 	"Slovenia":                       45,
 	"Spain":                          24,
-	"Status":                         92,
+	"Status":                         94,
 	"Sweden":                         44,
 	"Swedish krona":                  67,
 	"Swiss francs":                   54,
 	"Switzerland":                    18,
-	"Terms and Conditions":           115,
+	"Terms and Conditions":           117,
+	"The right to cancel expires upon payment.":                                   92,
 	"There is no such purchase, or it has been deleted, or the URL is incorrect.": 12,
 	"There is no such purchase, or it has been deleted.":                          13,
-	"Tue+Wed+Fri+Sat 10am-2pm":                                                    134,
+	"Tue+Wed+Fri+Sat 10am-2pm":                                                    136,
 	"Underdelivered":                                                              6,
 	"United Kingdom":                                                              27,
 	"United States dollars":                                                       69,
 	"Unpaid orders are deleted after 30 days.":                                    76,
 	"We are waiting for your payment.":                                            0,
 	"We have received your payment, but have gone out of stock meanwhile. You will receive the missing codes here as soon as possible. Sorry for the inconvenience.": 2,
-	"We only send the order number to PayPal. Your ordered items and delivery or pickup details will not be sent to PayPal.":                                         149,
-	"What's next?": 96,
+	"We only send the order number to PayPal. Your ordered items and delivery or pickup details will not be sent to PayPal.":                                         151,
+	"What's next?": 98,
 	"Where do you live? (We have to ask that for tax reasons. It does not affect the price or the goods.)": 84,
-	"Why?": 129,
+	"Why?": 131,
 	"Write down your codes. We will delete them 30 days after delivery.":                                       81,
-	"You will receive the missing codes here as soon as they are in stock again. Sorry for the inconvenience.": 111,
-	"Your Order":                      110,
-	"Your Voucher Codes":              109,
+	"You can pay in the next step.":                                                                            91,
+	"You will receive the missing codes here as soon as they are in stock again. Sorry for the inconvenience.": 113,
+	"Your Order":                      112,
+	"Your Voucher Codes":              111,
 	"Your codes have been delivered.": 3,
 	"in stock":                        83,
 	"please select":                   87,
 }
 
-var de_DEIndex = []uint32{ // 159 elements
+var de_DEIndex = []uint32{ // 161 elements
 	// Entry 0 - 1F
 	0x00000000, 0x0000002b, 0x000000a1, 0x00000155,
 	0x00000176, 0x0000017a, 0x00000193, 0x000001a2,
@@ -226,28 +228,30 @@ var de_DEIndex = []uint32{ // 159 elements
 	0x00000a76, 0x00000ad1, 0x00000b1f, 0x00000b4d,
 	0x00000b57, 0x00000be6, 0x00000c09, 0x00000c1c,
 	0x00000c2d, 0x00000c5a, 0x00000ca6, 0x00000cad,
-	0x00000cb8, 0x00000cbf, 0x00000cd2, 0x00000cea,
+	0x00000cd9, 0x00000d08, 0x00000d13, 0x00000d1a,
 	// Entry 60 - 7F
-	0x00000d5c, 0x00000d70, 0x00000dea, 0x00000e01,
-	0x00000e53, 0x00000f3e, 0x00000f46, 0x00000f88,
-	0x00001065, 0x00001089, 0x00001094, 0x0000109b,
-	0x000010a4, 0x000010ae, 0x000010c3, 0x000010d4,
-	0x00001141, 0x0000114d, 0x0000116d, 0x00001179,
-	0x0000117d, 0x00001189, 0x00001193, 0x000011a6,
-	0x000011c8, 0x000011db, 0x000011f1, 0x00001222,
-	0x0000123d, 0x0000124c, 0x0000125c, 0x00001267,
+	0x00000d2d, 0x00000d45, 0x00000db7, 0x00000dcb,
+	0x00000e45, 0x00000e5c, 0x00000eae, 0x00000f99,
+	0x00000fa1, 0x00000fe3, 0x000010c0, 0x000010e4,
+	0x000010ef, 0x000010f6, 0x000010ff, 0x00001109,
+	0x0000111e, 0x0000112f, 0x0000119c, 0x000011a8,
+	0x000011c8, 0x000011d4, 0x000011d8, 0x000011e4,
+	0x000011ee, 0x00001201, 0x00001223, 0x00001236,
+	0x0000124c, 0x0000127d, 0x00001298, 0x000012a7,
 	// Entry 80 - 9F
-	0x00001276, 0x00001286, 0x0000128d, 0x0000129c,
-	0x000012a4, 0x000012b4, 0x000012c4, 0x000012da,
-	0x00001302, 0x00001325, 0x00001452, 0x0000145b,
-	0x0000147c, 0x000015bf, 0x000015f1, 0x00001631,
-	0x00001695, 0x0000169c, 0x000016a5, 0x000016aa,
-	0x000016b3, 0x00001718, 0x000017b1, 0x000018ab,
-	0x00001a1e, 0x00001a2b, 0x00001a30, 0x00001a34,
-	0x00001a39, 0x00001a4a, 0x00001a67,
-} // Size: 660 bytes
+	0x000012b7, 0x000012c2, 0x000012d1, 0x000012e1,
+	0x000012e8, 0x000012f7, 0x000012ff, 0x0000130f,
+	0x0000131f, 0x00001335, 0x0000135d, 0x00001380,
+	0x000014ad, 0x000014b6, 0x000014d7, 0x0000161a,
+	0x0000164c, 0x0000168c, 0x000016f0, 0x000016f7,
+	0x00001700, 0x00001705, 0x0000170e, 0x00001773,
+	0x0000180c, 0x00001906, 0x00001a79, 0x00001a86,
+	0x00001a8b, 0x00001a8f, 0x00001a94, 0x00001aa5,
+	// Entry A0 - BF
+	0x00001ac2,
+} // Size: 668 bytes
 
-const de_DEData string = "" + // Size: 6759 bytes
+const de_DEData string = "" + // Size: 6850 bytes
 	"\x02Wir warten auf den Eingang deiner Zahlung.\x02Eine Zahlung wurde ang" +
 	"ekündigt, aber wir warten noch auf die erforderliche Anzahl Bestätigunge" +
 	"n auf der Blockchain.\x02Wir haben deine Zahlung erhalten, aber unser Vo" +
@@ -296,59 +300,61 @@ const de_DEData string = "" + // Size: 6759 bytes
 	"er die Leistung.)\x02Außerhalb der Europäischen Union\x02Europäische Uni" +
 	"on\x02bitte auswählen\x02Bitte wähle das Land aus, in dem du wohnst.\x02" +
 	"Die Länderoptionen hängen von deiner IP-Adresse und Spracheinstellung ab" +
-	".\x02Kaufen\x02Bestellung\x02Status\x02Nachricht vom Shop\x02Derzeitiges" +
-	" Löschdatum\x02Du hast JavaScript deaktiviert. Um über Neuigkeiten infor" +
-	"miert zu werden, lade die Seite bitte gelegentlich neu.\x02Wie geht es w" +
-	"eiter?\x02Setze diese Seite als Lesezeichen oder speichere ihre Adresse " +
-	"anderweitig. Du brauchst sie, um auf die Codes zuzugreifen.\x02Anklicken" +
-	" zum Kopieren\x02Bezahle deine Bestellung. Unbezahlte Bestellungen werde" +
-	"n nach 30 Tagen gelöscht.\x02Sobald deine Zahlung bei uns eintrifft, wer" +
-	"den dir deine Gutscheincodes angezeigt. In seltenen Fällen kann es passi" +
-	"eren, dass das Produkt zwischenzeitlich ausverkauft ist. Dann werden dir" +
-	" die Codes angezeigt, sobald Nachschub da ist.\x02Zahlung\x02Optional: L" +
-	"ass dich benachrichtigen, wenn deine Zahlung eintrifft\x02Lass dich bena" +
-	"chrichtigen, wenn deine Zahlung eingegangen ist und die Voucher-Codes an" +
-	"gezeigt werden. Die Benachrichtigung wird weder die Bestellnummer noch d" +
-	"en Link enthalten. Deine Kontaktdaten werden danach gelöscht.\x02Benachr" +
-	"ichtigungsmethode auswählen\x02Wähle aus\x02E-Mail\x02Addresse\x02Speich" +
-	"ern\x02Deine Gutscheincodes\x02Deine Bestellung\x02Die fehlenden Codes e" +
-	"rhälst du, sobald Nachschub eintroffen ist. Wir bitten die Umstände zu e" +
-	"ntschuldigen.\x02Gesamtsumme\x02Preise und Lieferdatum anzeigen\x02Recht" +
-	"liches\x02AGB\x02Datenschutz\x02Impressum\x02Widerrufsbelehrung\x02Barge" +
-	"ld per Post in 18 Währungen\x02Monero und Bitcoin\x02SEPA-Banküberweisun" +
-	"g\x02Neue Webadresse, alles andere bleibt beim Alten.\x02Alle Angebote u" +
-	"nd Projekte\x02Ladengeschäft\x02Digitale Güter\x02Onlineshop\x02Bestells" +
-	"ervice\x02Onlinedruckerei\x02Warum?\x02Kontakt & News\x02Kontakt\x02Öffn" +
-	"ungszeiten\x02Mo+Do 14-18 Uhr\x02Di+Mi+Fr+Sa 10-14 Uhr\x02Sieh hier für " +
-	"kurzfristige Änderungen\x02Fehler oder Hinweise? Schreib uns!\x02Bezahle" +
-	" den angegebenen Betrag in Monero (XMR) oder Bitcoin (BTC). Der Betrag m" +
-	"uss innerhalb von 60 Minuten vollständig und als einzelne Transaktion au" +
-	"f der angegebenen Adresse eingehen. Falls deine Zahlung verspätet eintri" +
-	"fft, müssen wir sie manuell bestätigen. Im Zweifel kontaktiere uns bitte" +
-	".\x02Bezahlen\x02Bezahlen mit Monero oder Bitcoin\x02Sende uns Bargeld i" +
-	"n einem versichertem Brief oder Paket. Nachdem wir das Geld entnommen ha" +
-	"ben, schreddern wir den Brief. Bitte beachte die Höchstgrenzen deines Po" +
-	"stunternehmens für den Bargeldversand (z. B. Deutsche Post „Einschreiben" +
-	" Wert“ bis 100 Euro innerhalb Deutschlands, DHL Paket bis 500 Euro). Sen" +
-	"de es an:\x02Bitte lege einen Zettel mit der Bestellnummer bei\x02Zahle " +
-	"den angegebenen Betrag in einer der folgenden Währungen.\x02Bitte sende " +
-	"nur unbeschädigte Banknoten und runde gegebenenfalls auf. Wir nehmen kei" +
-	"ne Münzen an.\x02Betrag\x02Währung\x02%.2f\x02%.2f €\x02Falls du Münzen " +
-	"sendest, klebe sie bitte gut fest. Sonst werden sie beim Transport herau" +
-	"sgedrückt.\x02Wir übermitteln nur die Bestellnummer an PayPal. Deine bes" +
-	"tellten Artikel sowie die Details zu Lieferung oder Abholung werden nich" +
-	"t an PayPal gesendet.\x02Falls du TOR oder einen VPN benutzt: Die angeze" +
-	"igten Bezahlmöglichkeiten sind von der Länderzuordnung deiner IP-Adresse" +
-	" abhängig. Darüber hinaus blockiert PayPal manche TOR Exit Nodes. In dem" +
-	" Fall versuche es mit „New Circuit for this Site“.\x02Überweise das Geld" +
-	" auf unser deutsches SEPA-Bankkonto. Wir prüfen es täglich manuell auf n" +
-	"eue Zahlungseingänge. Wir werden deinen Namen und deine Kontonummer auf " +
-	"unserem Kontoauszug sehen. Falls dein Konto außerhalb des einheitlichen " +
-	"Euro-Zahlungsverkehrsraums (SEPA) liegt, zahle eventuelle Gebühren bitte" +
-	" selbst, indem du die Gebührenregelung „OUR“ wählst.\x02Kontoinhaber\x02" +
-	"IBAN\x02BIC\x02Bank\x02Verwendungszweck\x02Oder scanne den EPC-QR-Code:"
+	".\x02Kaufen\x02Die Bezahlung erfolgt im nächsten Schritt.\x02Mit der Bez" +
+	"ahlung erlischt das Widerrufsrecht.\x02Bestellung\x02Status\x02Nachricht" +
+	" vom Shop\x02Derzeitiges Löschdatum\x02Du hast JavaScript deaktiviert. U" +
+	"m über Neuigkeiten informiert zu werden, lade die Seite bitte gelegentli" +
+	"ch neu.\x02Wie geht es weiter?\x02Setze diese Seite als Lesezeichen oder" +
+	" speichere ihre Adresse anderweitig. Du brauchst sie, um auf die Codes z" +
+	"uzugreifen.\x02Anklicken zum Kopieren\x02Bezahle deine Bestellung. Unbez" +
+	"ahlte Bestellungen werden nach 30 Tagen gelöscht.\x02Sobald deine Zahlun" +
+	"g bei uns eintrifft, werden dir deine Gutscheincodes angezeigt. In selte" +
+	"nen Fällen kann es passieren, dass das Produkt zwischenzeitlich ausverka" +
+	"uft ist. Dann werden dir die Codes angezeigt, sobald Nachschub da ist." +
+	"\x02Zahlung\x02Optional: Lass dich benachrichtigen, wenn deine Zahlung e" +
+	"intrifft\x02Lass dich benachrichtigen, wenn deine Zahlung eingegangen is" +
+	"t und die Voucher-Codes angezeigt werden. Die Benachrichtigung wird wede" +
+	"r die Bestellnummer noch den Link enthalten. Deine Kontaktdaten werden d" +
+	"anach gelöscht.\x02Benachrichtigungsmethode auswählen\x02Wähle aus\x02E-" +
+	"Mail\x02Addresse\x02Speichern\x02Deine Gutscheincodes\x02Deine Bestellun" +
+	"g\x02Die fehlenden Codes erhälst du, sobald Nachschub eintroffen ist. Wi" +
+	"r bitten die Umstände zu entschuldigen.\x02Gesamtsumme\x02Preise und Lie" +
+	"ferdatum anzeigen\x02Rechtliches\x02AGB\x02Datenschutz\x02Impressum\x02W" +
+	"iderrufsbelehrung\x02Bargeld per Post in 18 Währungen\x02Monero und Bitc" +
+	"oin\x02SEPA-Banküberweisung\x02Neue Webadresse, alles andere bleibt beim" +
+	" Alten.\x02Alle Angebote und Projekte\x02Ladengeschäft\x02Digitale Güter" +
+	"\x02Onlineshop\x02Bestellservice\x02Onlinedruckerei\x02Warum?\x02Kontakt" +
+	" & News\x02Kontakt\x02Öffnungszeiten\x02Mo+Do 14-18 Uhr\x02Di+Mi+Fr+Sa 1" +
+	"0-14 Uhr\x02Sieh hier für kurzfristige Änderungen\x02Fehler oder Hinweis" +
+	"e? Schreib uns!\x02Bezahle den angegebenen Betrag in Monero (XMR) oder B" +
+	"itcoin (BTC). Der Betrag muss innerhalb von 60 Minuten vollständig und a" +
+	"ls einzelne Transaktion auf der angegebenen Adresse eingehen. Falls dein" +
+	"e Zahlung verspätet eintrifft, müssen wir sie manuell bestätigen. Im Zwe" +
+	"ifel kontaktiere uns bitte.\x02Bezahlen\x02Bezahlen mit Monero oder Bitc" +
+	"oin\x02Sende uns Bargeld in einem versichertem Brief oder Paket. Nachdem" +
+	" wir das Geld entnommen haben, schreddern wir den Brief. Bitte beachte d" +
+	"ie Höchstgrenzen deines Postunternehmens für den Bargeldversand (z. B. D" +
+	"eutsche Post „Einschreiben Wert“ bis 100 Euro innerhalb Deutschlands, DH" +
+	"L Paket bis 500 Euro). Sende es an:\x02Bitte lege einen Zettel mit der B" +
+	"estellnummer bei\x02Zahle den angegebenen Betrag in einer der folgenden " +
+	"Währungen.\x02Bitte sende nur unbeschädigte Banknoten und runde gegebene" +
+	"nfalls auf. Wir nehmen keine Münzen an.\x02Betrag\x02Währung\x02%.2f\x02" +
+	"%.2f €\x02Falls du Münzen sendest, klebe sie bitte gut fest. Sonst werde" +
+	"n sie beim Transport herausgedrückt.\x02Wir übermitteln nur die Bestelln" +
+	"ummer an PayPal. Deine bestellten Artikel sowie die Details zu Lieferung" +
+	" oder Abholung werden nicht an PayPal gesendet.\x02Falls du TOR oder ein" +
+	"en VPN benutzt: Die angezeigten Bezahlmöglichkeiten sind von der Länderz" +
+	"uordnung deiner IP-Adresse abhängig. Darüber hinaus blockiert PayPal man" +
+	"che TOR Exit Nodes. In dem Fall versuche es mit „New Circuit for this Si" +
+	"te“.\x02Überweise das Geld auf unser deutsches SEPA-Bankkonto. Wir prüfe" +
+	"n es täglich manuell auf neue Zahlungseingänge. Wir werden deinen Namen " +
+	"und deine Kontonummer auf unserem Kontoauszug sehen. Falls dein Konto au" +
+	"ßerhalb des einheitlichen Euro-Zahlungsverkehrsraums (SEPA) liegt, zahl" +
+	"e eventuelle Gebühren bitte selbst, indem du die Gebührenregelung „OUR“ " +
+	"wählst.\x02Kontoinhaber\x02IBAN\x02BIC\x02Bank\x02Verwendungszweck\x02Od" +
+	"er scanne den EPC-QR-Code:"
 
-var en_USIndex = []uint32{ // 159 elements
+var en_USIndex = []uint32{ // 161 elements
 	// Entry 0 - 1F
 	0x00000000, 0x00000021, 0x0000008e, 0x0000012d,
 	0x0000014d, 0x00000151, 0x00000164, 0x00000173,
@@ -375,28 +381,30 @@ var en_USIndex = []uint32{ // 159 elements
 	0x000008d0, 0x00000916, 0x00000959, 0x00000976,
 	0x0000097f, 0x000009e4, 0x000009fe, 0x00000a0d,
 	0x00000a1b, 0x00000a44, 0x00000a89, 0x00000a8d,
-	0x00000a93, 0x00000a9a, 0x00000aad, 0x00000ac3,
+	0x00000aab, 0x00000ad5, 0x00000adb, 0x00000ae2,
 	// Entry 60 - 7F
-	0x00000b41, 0x00000b4e, 0x00000bac, 0x00000bba,
-	0x00000bf3, 0x00000cb7, 0x00000cbf, 0x00000cf0,
-	0x00000dae, 0x00000dc9, 0x00000dd0, 0x00000dd6,
-	0x00000dde, 0x00000de3, 0x00000df6, 0x00000e01,
-	0x00000e6a, 0x00000e76, 0x00000e95, 0x00000e9b,
-	0x00000eb0, 0x00000ebf, 0x00000ecc, 0x00000ee0,
-	0x00000efe, 0x00000f11, 0x00000f24, 0x00000f59,
-	0x00000f73, 0x00000f7f, 0x00000f8d, 0x00000f99,
+	0x00000af5, 0x00000b0b, 0x00000b89, 0x00000b96,
+	0x00000bf4, 0x00000c02, 0x00000c3b, 0x00000cff,
+	0x00000d07, 0x00000d38, 0x00000df6, 0x00000e11,
+	0x00000e18, 0x00000e1e, 0x00000e26, 0x00000e2b,
+	0x00000e3e, 0x00000e49, 0x00000eb2, 0x00000ebe,
+	0x00000edd, 0x00000ee3, 0x00000ef8, 0x00000f07,
+	0x00000f14, 0x00000f28, 0x00000f46, 0x00000f59,
+	0x00000f6c, 0x00000fa1, 0x00000fbb, 0x00000fc7,
 	// Entry 80 - 9F
-	0x00000fa7, 0x00000fb7, 0x00000fbc, 0x00000fcb,
-	0x00000fd6, 0x00000fe4, 0x00000ff4, 0x0000100d,
-	0x0000102d, 0x0000105c, 0x00001145, 0x00001149,
-	0x00001164, 0x00001294, 0x000012c1, 0x000012fe,
-	0x00001356, 0x0000135d, 0x00001366, 0x0000136b,
-	0x00001374, 0x000013e2, 0x00001459, 0x0000151d,
-	0x00001669, 0x00001678, 0x0000167d, 0x00001681,
-	0x0000168b, 0x00001695, 0x000016ae,
-} // Size: 660 bytes
+	0x00000fd5, 0x00000fe1, 0x00000fef, 0x00000fff,
+	0x00001004, 0x00001013, 0x0000101e, 0x0000102c,
+	0x0000103c, 0x00001055, 0x00001075, 0x000010a4,
+	0x0000118d, 0x00001191, 0x000011ac, 0x000012dc,
+	0x00001309, 0x00001346, 0x0000139e, 0x000013a5,
+	0x000013ae, 0x000013b3, 0x000013bc, 0x0000142a,
+	0x000014a1, 0x00001565, 0x000016b1, 0x000016c0,
+	0x000016c5, 0x000016c9, 0x000016d3, 0x000016dd,
+	// Entry A0 - BF
+	0x000016f6,
+} // Size: 668 bytes
 
-const en_USData string = "" + // Size: 5806 bytes
+const en_USData string = "" + // Size: 5878 bytes
 	"\x02We are waiting for your payment.\x02A payment is on the way, but we'" +
 	"re still waiting for the required amount of confirmations on the blockch" +
 	"ain.\x02We have received your payment, but have gone out of stock meanwh" +
@@ -438,52 +446,53 @@ const en_USData string = "" + // Size: 5806 bytes
 	"sons. It does not affect the price or the goods.)\x02Not in the European" +
 	" Union\x02European Union\x02please select\x02Please select your country " +
 	"of residence.\x02Country options are limited by your IP address and brow" +
-	"ser language.\x02Buy\x02Order\x02Status\x02Message from store\x02Current" +
-	" deletion date\x02JavaScript is disabled in your browser. In order to re" +
-	"ceive updates on your order, please reload this page from time to time." +
-	"\x02What's next?\x02Bookmark this page or save its address in another wa" +
-	"y. You will need it to access your goods.\x02Click to copy\x02Pay your o" +
-	"rder. Unpaid orders are deleted after 30 days.\x02As soon as your paymen" +
-	"t arrives, your voucher codes are shown. In the unlikely case that your " +
-	"goods have become sold out in the meantime, your codes will appear as so" +
-	"on as they are back in stock.\x02Payment\x02Optional: Get notified when " +
-	"your payment arrives\x02Get notified when your payment arrives and your " +
-	"voucher codes are shown. The notification will not contain the order num" +
-	"ber or the link. Your contact information will be deleted afterwards." +
-	"\x02Select notification method\x02Select\x02Email\x02Address\x02Save\x02" +
-	"Your Voucher Codes\x02Your Order\x02You will receive the missing codes h" +
-	"ere as soon as they are in stock again. Sorry for the inconvenience.\x02" +
-	"Overall Sum\x02Show prices and delivery dates\x02Legal\x02Terms and Cond" +
-	"itions\x02Privacy policy\x02Legal Notice\x02Cancellation Policy\x02Cash " +
-	"by mail in 18 currencies\x02Monero and Bitcoin\x02SEPA bank transfer\x02" +
-	"New website address, everything else stays the same.\x02All Services and" +
-	" Projects\x02Local Store\x02Digital Goods\x02Online shop\x02Order Servic" +
-	"e\x02Online printing\x02Why?\x02Contact & News\x02Contact us\x02Opening " +
-	"hours\x02Mon+Thu 2pm-6pm\x02Tue+Wed+Fri+Sat 10am-2pm\x02See here for sho" +
-	"rt-term changes\x02Got an idea or found an error? Drop us a note!\x02Pay" +
-	" with Monero (XMR) or Bitcoin (BTC). The full amount must be paid with a" +
-	" single transaction to the given address within 60 minutes. If your paym" +
-	"ent arrives too late, we have to confirm it manually. If in doubt, pleas" +
-	"e contact us.\x02Pay\x02Pay with Monero or Bitcoin\x02Send cash in an in" +
-	"sured letter or package to our store address in Germany. After we take o" +
-	"ut the money, we shred the letter. Please check the cash shipment limits" +
-	" of your postal company (e. g. Deutsche Post „Einschreiben Wert“ up to 1" +
-	"00 Euros within Germany, DHL Parcel up to 500 Euros). Send it to:\x02Ple" +
-	"ase include a note with this order number\x02Pay the specified amount in" +
-	" one of the following currencies.\x02Please send undamaged banknotes onl" +
-	"y and round up if necessary. We do not accept coins.\x02Amount\x02Curren" +
-	"cy\x02%.2f\x02%.2f EUR\x02If you are sending coins, please stick them do" +
-	"wn firmly. Otherwise they will be pressed out during transport.\x02We on" +
-	"ly send the order number to PayPal. Your ordered items and delivery or p" +
-	"ickup details will not be sent to PayPal.\x02If you use TOR or a VPN: Th" +
-	"e payment options displayed depend on the country of your IP address. In" +
-	" addition, PayPal blocks some TOR exit nodes. In that case, try „New Cir" +
-	"cuit for this Site“.\x02Make a bank transfer to our German SEPA (Single " +
-	"Euro Payments Area) bank account. We check for new incoming payments man" +
-	"ually every day. We will see your name and account number on our bank st" +
-	"atement. If your bank account is outside the Single Euro Payments Area, " +
-	"please pay any fees yourself by selecting the „OUR“ fee option.\x02Accou" +
-	"nt holder\x02IBAN\x02BIC\x02Bank name\x02Reference\x02Or scan the EPC QR" +
-	" code:"
+	"ser language.\x02Buy\x02You can pay in the next step.\x02The right to ca" +
+	"ncel expires upon payment.\x02Order\x02Status\x02Message from store\x02C" +
+	"urrent deletion date\x02JavaScript is disabled in your browser. In order" +
+	" to receive updates on your order, please reload this page from time to " +
+	"time.\x02What's next?\x02Bookmark this page or save its address in anoth" +
+	"er way. You will need it to access your goods.\x02Click to copy\x02Pay y" +
+	"our order. Unpaid orders are deleted after 30 days.\x02As soon as your p" +
+	"ayment arrives, your voucher codes are shown. In the unlikely case that " +
+	"your goods have become sold out in the meantime, your codes will appear " +
+	"as soon as they are back in stock.\x02Payment\x02Optional: Get notified " +
+	"when your payment arrives\x02Get notified when your payment arrives and " +
+	"your voucher codes are shown. The notification will not contain the orde" +
+	"r number or the link. Your contact information will be deleted afterward" +
+	"s.\x02Select notification method\x02Select\x02Email\x02Address\x02Save" +
+	"\x02Your Voucher Codes\x02Your Order\x02You will receive the missing cod" +
+	"es here as soon as they are in stock again. Sorry for the inconvenience." +
+	"\x02Overall Sum\x02Show prices and delivery dates\x02Legal\x02Terms and " +
+	"Conditions\x02Privacy policy\x02Legal Notice\x02Cancellation Policy\x02C" +
+	"ash by mail in 18 currencies\x02Monero and Bitcoin\x02SEPA bank transfer" +
+	"\x02New website address, everything else stays the same.\x02All Services" +
+	" and Projects\x02Local Store\x02Digital Goods\x02Online shop\x02Order Se" +
+	"rvice\x02Online printing\x02Why?\x02Contact & News\x02Contact us\x02Open" +
+	"ing hours\x02Mon+Thu 2pm-6pm\x02Tue+Wed+Fri+Sat 10am-2pm\x02See here for" +
+	" short-term changes\x02Got an idea or found an error? Drop us a note!" +
+	"\x02Pay with Monero (XMR) or Bitcoin (BTC). The full amount must be paid" +
+	" with a single transaction to the given address within 60 minutes. If yo" +
+	"ur payment arrives too late, we have to confirm it manually. If in doubt" +
+	", please contact us.\x02Pay\x02Pay with Monero or Bitcoin\x02Send cash i" +
+	"n an insured letter or package to our store address in Germany. After we" +
+	" take out the money, we shred the letter. Please check the cash shipment" +
+	" limits of your postal company (e. g. Deutsche Post „Einschreiben Wert“ " +
+	"up to 100 Euros within Germany, DHL Parcel up to 500 Euros). Send it to:" +
+	"\x02Please include a note with this order number\x02Pay the specified am" +
+	"ount in one of the following currencies.\x02Please send undamaged bankno" +
+	"tes only and round up if necessary. We do not accept coins.\x02Amount" +
+	"\x02Currency\x02%.2f\x02%.2f EUR\x02If you are sending coins, please sti" +
+	"ck them down firmly. Otherwise they will be pressed out during transport" +
+	".\x02We only send the order number to PayPal. Your ordered items and del" +
+	"ivery or pickup details will not be sent to PayPal.\x02If you use TOR or" +
+	" a VPN: The payment options displayed depend on the country of your IP a" +
+	"ddress. In addition, PayPal blocks some TOR exit nodes. In that case, tr" +
+	"y „New Circuit for this Site“.\x02Make a bank transfer to our German SEP" +
+	"A (Single Euro Payments Area) bank account. We check for new incoming pa" +
+	"yments manually every day. We will see your name and account number on o" +
+	"ur bank statement. If your bank account is outside the Single Euro Payme" +
+	"nts Area, please pay any fees yourself by selecting the „OUR“ fee option" +
+	".\x02Account holder\x02IBAN\x02BIC\x02Bank name\x02Reference\x02Or scan " +
+	"the EPC QR code:"
 
-	// Total table size 13885 bytes (13KiB); checksum: 7E18E4AE
+	// Total table size 14064 bytes (13KiB); checksum: F20ABD14

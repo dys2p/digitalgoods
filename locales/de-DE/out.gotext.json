@@ -457,6 +457,16 @@
             "translation": "Kaufen"
         },
         {
+            "id": "You can pay in the next step.",
+            "message": "You can pay in the next step.",
+            "translation": "Die Bezahlung erfolgt im nächsten Schritt."
+        },
+        {
+            "id": "The right to cancel expires upon payment.",
+            "message": "The right to cancel expires upon payment.",
+            "translation": "Mit der Bezahlung erlischt das Widerrufsrecht."
+        },
+        {
             "id": "Order",
             "message": "Order",
             "translation": "Bestellung"

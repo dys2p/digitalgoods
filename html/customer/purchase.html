@@ -47,6 +47,7 @@
 
 	{{if .Purchase.Unpaid}}
 		<h2 id="payment" class="mb-3">{{.Tr "Payment"}}</h2>
+		<p>{{.Tr "The right to cancel expires upon payment."}}</p>
 		<div class="accordion mb-3 ms-md-3">
 			{{range .PaymentMethods}}
 				<div class="accordion-item">

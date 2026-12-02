@@ -99,7 +99,10 @@
 		{{end}}
 
 		<div class="text-end">
-			<button class="btn btn-primary p-3 w-100" type="submit">{{.Tr "Buy"}}</button>
+			<button class="btn btn-primary p-3 w-100" type="submit">
+				<p class="fs-2 mb-1">{{.Tr "Buy"}}</p>
+				<p class="mb-0"><small>{{.Tr "You can pay in the next step."}} {{.Tr "The right to cancel expires upon payment."}}</small></p>
+			</button>
 		</div>
 	</form>
 

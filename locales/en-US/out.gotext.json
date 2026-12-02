@@ -639,6 +639,20 @@
             "fuzzy": true
         },
         {
+            "id": "You can pay in the next step.",
+            "message": "You can pay in the next step.",
+            "translation": "You can pay in the next step.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
+            "id": "The right to cancel expires upon payment.",
+            "message": "The right to cancel expires upon payment.",
+            "translation": "The right to cancel expires upon payment.",
+            "translatorComment": "Copied from source.",
+            "fuzzy": true
+        },
+        {
             "id": "Order",
             "message": "Order",
             "translation": "Order",
