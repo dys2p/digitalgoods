@@ -148,6 +148,7 @@ func main() {
 
 	// shop
 	s := &Shop{
+		APIUsers:         apiUsers,
 		Btcpay:           btcpayStore,
 		Customers:        customers,
 		Database:         database,
