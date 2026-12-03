@@ -6,7 +6,10 @@ import (
 	"encoding/base64"
 	"encoding/json/v2"
 	"io"
+	"log"
+	"maps"
 	"net/http"
+	"slices"
 	"strconv"
 	"time"
 )
@@ -21,6 +24,8 @@ type HistoryItem struct {
 }
 
 func (s *Shop) MakeAPIHandler() http.HandlerFunc {
+	log.Printf("api users: %v", slices.Sorted(maps.Keys(s.APIUsers)))
+
 	var mux = http.NewServeMux()
 	mux.HandleFunc("GET  /v1/demo/balance", s.DemoBalance)
 	mux.HandleFunc("GET  /v1/demo/history", s.DemoHistory)
