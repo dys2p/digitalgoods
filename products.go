@@ -6,6 +6,7 @@ import (
 	"html/template"
 	"iter"
 	"slices"
+	"strconv"
 	"strings"
 
 	"github.com/dys2p/eco/lang"
@@ -13,6 +14,15 @@ import (
 )
 
 type Stock map[string]int // stockID => quantity
+
+func (stock Stock) Frontend(stockID string) string {
+	v := stock[stockID]
+	if v >= 50 {
+		return "50+"
+	} else {
+		return strconv.Itoa(v)
+	}
+}
 
 type Variant struct {
 	ID              string
