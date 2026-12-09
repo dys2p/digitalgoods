@@ -87,15 +87,15 @@ func (s *Shop) MakeAPIHandler() http.HandlerFunc {
 			return
 		}
 
-		pubkey, ok := s.APIUsers[username]
-		if !ok || len(pubkey) != 32 { // public key is 32 bytes
+		user, ok := s.APIUsers[username]
+		if !ok || len(user.Pubkey) != 32 { // public key must be 32 bytes
 			w.WriteHeader(http.StatusUnauthorized)
 			w.Write([]byte("X-Signature could not be verified")) // same error as below, don't leak if username exists
 			return
 		}
 
 		// use r.RequestURI (raw line sent by client)
-		if !ed25519.Verify(pubkey, []byte(tsHeader+"\n"+r.Method+"\n"+r.RequestURI+"\n"+string(body)), sig) {
+		if !ed25519.Verify(user.Pubkey, []byte(tsHeader+"\n"+r.Method+"\n"+r.RequestURI+"\n"+string(body)), sig) {
 			w.WriteHeader(http.StatusUnauthorized)
 			w.Write([]byte("X-Signature could not be verified"))
 			return
@@ -116,19 +116,19 @@ var demoHistory = []HistoryItem{
 	{
 		Date:    "2026-11-01",
 		Nonce:   "1",
-		Variant: "mullvad6",
+		Variant: "my_product",
 		Payload: redacted,
 	},
 	{
 		Date:    "2026-11-28",
 		Nonce:   "2",
-		Variant: "mullvad6",
+		Variant: "my_product",
 		Payload: "34CD-56EF-78GH-12AB",
 	},
 	{
 		Date:    "2026-11-28",
 		Nonce:   "3",
-		Variant: "mullvad6",
+		Variant: "my_product",
 		Payload: "56EF-78GH-12AB-34CD",
 	},
 }
@@ -145,8 +145,21 @@ func (s *Shop) DemoOrder(w http.ResponseWriter, r *http.Request) {
 	nonce := r.PathValue("nonce")
 	product := r.PathValue("product")
 
-	// limit to mullvad at the moment
-	if product != "mullvad6" && product != "mullvad12" {
+	if len(nonce) == 0 || len(nonce) > 64 {
+		w.WriteHeader(http.StatusBadRequest)
+		w.Write([]byte("nonce must be between 1 and 64 characters long"))
+		return
+	}
+
+	user, ok := s.APIUsers[r.Header.Get("X-User")]
+	if !ok {
+		w.WriteHeader(http.StatusUnauthorized)
+		return
+	}
+
+	// check that product is enabled and price is positive
+	price, ok := user.Products[product]
+	if !ok || price <= 0 {
 		w.WriteHeader(http.StatusNotFound)
 		w.Write([]byte("product not found"))
 		return

@@ -10,6 +10,8 @@ import (
 	"net/http/httptest"
 	"testing"
 	"time"
+
+	"github.com/dys2p/digitalgoods"
 )
 
 var (
@@ -23,8 +25,11 @@ var (
 
 func TestDemoAPI(t *testing.T) {
 	shop := &Shop{
-		APIUsers: map[string]ed25519.PublicKey{
-			username: pubkey,
+		APIUsers: map[string]digitalgoods.User{
+			username: {
+				Pubkey:   pubkey,
+				Products: map[string]int{"my_product": 1200},
+			},
 		},
 	}
 	handler := shop.MakeAPIHandler()
@@ -40,12 +45,12 @@ func TestDemoAPI(t *testing.T) {
 		{"other_username", keypair, "GET", "/v1/demo/balance", http.StatusUnauthorized, "X-Signature could not be verified"}, // wrong username
 		{username, otherKeypair, "GET", "/v1/demo/balance", http.StatusUnauthorized, "X-Signature could not be verified"},    // wrong key
 		{username, keypair, "GET", "/v1/demo/balance", http.StatusOK, "4200"},
-		{username, keypair, "GET", "/v1/demo/history", http.StatusOK, `[{"date":"2026-11-01","nonce":"1","variant":"mullvad6","payload":"redacted"},{"date":"2026-11-28","nonce":"2","variant":"mullvad6","payload":"34CD-56EF-78GH-12AB"},{"date":"2026-11-28","nonce":"3","variant":"mullvad6","payload":"56EF-78GH-12AB-34CD"}]`},
+		{username, keypair, "GET", "/v1/demo/history", http.StatusOK, `[{"date":"2026-11-01","nonce":"1","variant":"my_product","payload":"redacted"},{"date":"2026-11-28","nonce":"2","variant":"my_product","payload":"34CD-56EF-78GH-12AB"},{"date":"2026-11-28","nonce":"3","variant":"my_product","payload":"56EF-78GH-12AB-34CD"}]`},
 		{username, keypair, "POST", "/v1/demo/order/no-product/foo", http.StatusNotFound, "product not found"},
-		{username, keypair, "POST", "/v1/demo/order/mullvad6/1", http.StatusConflict, "nonce already used, but payload has since been removed"},
-		{username, keypair, "POST", "/v1/demo/order/mullvad6/2", http.StatusOK, "34CD-56EF-78GH-12AB"},
-		{username, keypair, "POST", "/v1/demo/order/mullvad6/3", http.StatusOK, "56EF-78GH-12AB-34CD"},
-		{username, keypair, "POST", "/v1/demo/order/mullvad6/4", http.StatusOK, "78GH-12AB-34CD-56EF"}, // unknown nonce
+		{username, keypair, "POST", "/v1/demo/order/my_product/1", http.StatusConflict, "nonce already used, but payload has since been removed"},
+		{username, keypair, "POST", "/v1/demo/order/my_product/2", http.StatusOK, "34CD-56EF-78GH-12AB"},
+		{username, keypair, "POST", "/v1/demo/order/my_product/3", http.StatusOK, "56EF-78GH-12AB-34CD"},
+		{username, keypair, "POST", "/v1/demo/order/my_product/4", http.StatusOK, "78GH-12AB-34CD-56EF"}, // unknown nonce
 	}
 
 	for i, test := range tests {
