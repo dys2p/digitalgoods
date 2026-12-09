@@ -12,16 +12,9 @@ import (
 	"slices"
 	"strconv"
 	"time"
+
+	"github.com/dys2p/digitalgoods"
 )
-
-const redacted = "redacted" // redacted payload value
-
-type HistoryItem struct {
-	Date    string `json:"date"`    // YYYY-MM-DD
-	Nonce   string `json:"nonce"`   // must be unique for all oders (not just for variant)
-	Variant string `json:"variant"` // product id
-	Payload string `json:"payload"` // becomes redacted after a few days
-}
 
 func (s *Shop) MakeAPIHandler() http.HandlerFunc {
 	log.Printf("api users: %v", slices.Sorted(maps.Keys(s.APIUsers)))
@@ -112,24 +105,33 @@ func (s *Shop) MakeAPIHandler() http.HandlerFunc {
 	}
 }
 
-var demoHistory = []HistoryItem{
+var demoHistory = []struct {
+	date    string
+	nonce   string
+	product string
+	price   int
+	payload string
+}{
 	{
-		Date:    "2026-11-01",
-		Nonce:   "1",
-		Variant: "my_product",
-		Payload: redacted,
+		date:    "2026-11-01",
+		nonce:   "1",
+		product: "my_product",
+		price:   1200,
+		payload: "redacted",
 	},
 	{
-		Date:    "2026-11-28",
-		Nonce:   "2",
-		Variant: "my_product",
-		Payload: "34CD-56EF-78GH-12AB",
+		date:    "2026-11-28",
+		nonce:   "2",
+		product: "my_product",
+		price:   1200,
+		payload: "34CD-56EF-78GH-12AB",
 	},
 	{
-		Date:    "2026-11-28",
-		Nonce:   "3",
-		Variant: "my_product",
-		Payload: "56EF-78GH-12AB-34CD",
+		date:    "2026-11-28",
+		nonce:   "3",
+		product: "my_product",
+		price:   1200,
+		payload: "56EF-78GH-12AB-34CD",
 	},
 }
 
@@ -138,7 +140,16 @@ func (s *Shop) DemoBalance(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *Shop) DemoHistory(w http.ResponseWriter, r *http.Request) {
-	json.MarshalWrite(w, demoHistory)
+	var history []digitalgoods.HistoryItem
+	for _, demoItem := range demoHistory {
+		history = append(history, digitalgoods.HistoryItem{
+			Date:    demoItem.date,
+			Nonce:   demoItem.nonce,
+			Product: demoItem.product,
+			Price:   demoItem.price,
+		})
+	}
+	json.MarshalWrite(w, history)
 }
 
 func (s *Shop) DemoOrder(w http.ResponseWriter, r *http.Request) {
@@ -166,13 +177,13 @@ func (s *Shop) DemoOrder(w http.ResponseWriter, r *http.Request) {
 	}
 
 	for _, item := range demoHistory {
-		if item.Nonce == nonce {
-			if item.Payload == redacted {
+		if item.nonce == nonce {
+			if item.payload == "redacted" {
 				w.WriteHeader(http.StatusConflict)
 				w.Write([]byte("nonce already used, but payload has since been removed"))
 				return
 			} else {
-				w.Write([]byte(item.Payload))
+				w.Write([]byte(item.payload))
 				return
 			}
 		}

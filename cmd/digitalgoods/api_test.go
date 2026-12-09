@@ -45,7 +45,7 @@ func TestDemoAPI(t *testing.T) {
 		{"other_username", keypair, "GET", "/v1/demo/balance", http.StatusUnauthorized, "X-Signature could not be verified"}, // wrong username
 		{username, otherKeypair, "GET", "/v1/demo/balance", http.StatusUnauthorized, "X-Signature could not be verified"},    // wrong key
 		{username, keypair, "GET", "/v1/demo/balance", http.StatusOK, "4200"},
-		{username, keypair, "GET", "/v1/demo/history", http.StatusOK, `[{"date":"2026-11-01","nonce":"1","variant":"my_product","payload":"redacted"},{"date":"2026-11-28","nonce":"2","variant":"my_product","payload":"34CD-56EF-78GH-12AB"},{"date":"2026-11-28","nonce":"3","variant":"my_product","payload":"56EF-78GH-12AB-34CD"}]`},
+		{username, keypair, "GET", "/v1/demo/history", http.StatusOK, `[{"date":"2026-11-01","nonce":"1","product":"my_product","price":1200},{"date":"2026-11-28","nonce":"2","product":"my_product","price":1200},{"date":"2026-11-28","nonce":"3","product":"my_product","price":1200}]`},
 		{username, keypair, "POST", "/v1/demo/order/no-product/foo", http.StatusNotFound, "product not found"},
 		{username, keypair, "POST", "/v1/demo/order/my_product/1", http.StatusConflict, "nonce already used, but payload has since been removed"},
 		{username, keypair, "POST", "/v1/demo/order/my_product/2", http.StatusOK, "34CD-56EF-78GH-12AB"},
