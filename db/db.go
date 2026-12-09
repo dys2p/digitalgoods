@@ -58,7 +58,6 @@ func OpenDB(fpath string) (*DB, error) {
 	}
 
 	_, err = sqlDB.Exec(`
-		pragma foreign_keys = on;
 		create table if not exists purchase (
 			id          text not null primary key,
 			access_key  text not null,
@@ -101,8 +100,7 @@ func OpenDB(fpath string) (*DB, error) {
 			stock_id text not null,
 			payload  text not null,
 			price    int  not null,
-			primary key(user, nonce),
-			foreign key(user) references api_balance(user)
+			primary key(user, nonce)
 		);
 	`)
 	if err != nil {
