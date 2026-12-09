@@ -87,6 +87,9 @@ func makeRequest(username string, priv ed25519.PrivateKey, method, host, path st
 		return nil, err
 	}
 	req, err := http.NewRequest(method, host+path, bytes.NewReader(body))
+	if err != nil {
+		return nil, err
+	}
 	req.Header.Add("X-User", username)
 	req.Header.Add("X-Timestamp", timestamp)
 	req.Header.Add("X-Signature", base64.StdEncoding.EncodeToString(sig))
