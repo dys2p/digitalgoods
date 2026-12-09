@@ -5,6 +5,7 @@ import (
 	"crypto/ed25519"
 	"encoding/base64"
 	"encoding/json/v2"
+	"fmt"
 	"io"
 	"log"
 	"maps"
@@ -14,6 +15,7 @@ import (
 	"time"
 
 	"github.com/dys2p/digitalgoods"
+	"github.com/dys2p/eco/ntfysh"
 )
 
 func (s *Shop) MakeAPIHandler() http.HandlerFunc {
@@ -23,9 +25,9 @@ func (s *Shop) MakeAPIHandler() http.HandlerFunc {
 	mux.HandleFunc("GET  /v1/demo/balance", s.DemoBalance)
 	mux.HandleFunc("GET  /v1/demo/history", s.DemoHistory)
 	mux.HandleFunc("POST /v1/demo/order/{product}/{nonce}", s.DemoOrder)
-	//mux.HandleFunc("GET  /v1/live/balance", s.LiveBalance)
-	//mux.HandleFunc("GET  /v1/live/history", s.LiveHistory)
-	//mux.HandleFunc("POST /v1/live/order/{product}/{nonce}", s.LiveOrder)
+	mux.HandleFunc("GET  /v1/live/balance", s.LiveBalance)
+	mux.HandleFunc("GET  /v1/live/history", s.LiveHistory)
+	mux.HandleFunc("POST /v1/live/order/{product}/{nonce}", s.LiveOrder)
 
 	return func(w http.ResponseWriter, r *http.Request) {
 		if r.RequestURI == "" {
@@ -34,7 +36,7 @@ func (s *Shop) MakeAPIHandler() http.HandlerFunc {
 			return
 		}
 
-		var username = r.Header.Get("X-User")
+		username := r.Header.Get("X-User")
 		if len(username) == 0 || len(username) > 64 {
 			w.WriteHeader(http.StatusUnauthorized)
 			w.Write([]byte("X-User header missing or too long"))
@@ -162,7 +164,7 @@ func (s *Shop) DemoOrder(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	user, ok := s.APIUsers[r.Header.Get("X-User")]
+	user, ok := s.APIUsers[r.Header.Get("X-User")] // must be same as in middleware to prevent smuggling attacks
 	if !ok {
 		w.WriteHeader(http.StatusUnauthorized)
 		return
@@ -190,4 +192,72 @@ func (s *Shop) DemoOrder(w http.ResponseWriter, r *http.Request) {
 	}
 
 	w.Write([]byte("78GH-12AB-34CD-56EF"))
+}
+
+func (s *Shop) LiveBalance(w http.ResponseWriter, r *http.Request) {
+	username := r.Header.Get("X-User") // must be same as in middleware to prevent smuggling attacks
+	balance, err := s.Database.APIBalance(username)
+	if err != nil {
+		w.WriteHeader(http.StatusInternalServerError)
+		w.Write([]byte(err.Error())) // include error message
+		return
+	}
+	fmt.Fprintf(w, "%d", balance)
+}
+
+func (s *Shop) LiveHistory(w http.ResponseWriter, r *http.Request) {
+	username := r.Header.Get("X-User") // must be same as in middleware to prevent smuggling attacks
+	history, err := s.Database.APIHistory(username)
+	if err != nil {
+		w.WriteHeader(http.StatusInternalServerError)
+		w.Write([]byte(err.Error())) // include error message
+		return
+	}
+	err = json.MarshalWrite(w, history)
+	if err != nil {
+		w.WriteHeader(http.StatusInternalServerError)
+		w.Write([]byte(err.Error())) // include error message
+		return
+	}
+}
+
+func (s *Shop) LiveOrder(w http.ResponseWriter, r *http.Request) {
+	nonce := r.PathValue("nonce")
+	product := r.PathValue("product")
+
+	if len(nonce) == 0 || len(nonce) > 64 {
+		w.WriteHeader(http.StatusBadRequest)
+		w.Write([]byte("nonce must be between 1 and 64 characters long"))
+		return
+	}
+
+	username := r.Header.Get("X-User") // must be same as in middleware to prevent smuggling attacks
+	user, ok := s.APIUsers[username]
+	if !ok {
+		w.WriteHeader(http.StatusInternalServerError)
+		return
+	}
+
+	// check that product is available and product price is positive
+	price, ok := user.Products[product]
+	if !ok || price <= 0 {
+		w.WriteHeader(http.StatusNotFound)
+		w.Write([]byte("product not found or not enabled"))
+		return
+	}
+
+	payload, err := s.Database.APIPurchase(username, product, nonce, price)
+	switch err {
+	case nil:
+		w.Write([]byte(payload))
+	case digitalgoods.ErrLowBalance:
+		w.WriteHeader(http.StatusPaymentRequired)
+	case digitalgoods.ErrNonceMismatch:
+		w.WriteHeader(http.StatusConflict)
+	default:
+		w.WriteHeader(http.StatusInternalServerError)
+		w.Write([]byte(err.Error())) // include error message
+		log.Printf("digitalgoods api error: %v", err)
+		ntfysh.Publish(ntfyshLog, "digitalgoods api error", err.Error()) // always log APIPurchase to us
+	}
 }

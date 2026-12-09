@@ -2,6 +2,12 @@ package digitalgoods
 
 import (
 	"crypto/ed25519"
+	"errors"
+)
+
+var (
+	ErrLowBalance    = errors.New("low balance")
+	ErrNonceMismatch = errors.New("nonce has already been used, but for a different product")
 )
 
 type User struct {

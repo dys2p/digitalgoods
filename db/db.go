@@ -39,6 +39,15 @@ type DB struct {
 	// sales tax log
 	getSales   *sql.Stmt
 	insertSale *sql.Stmt
+
+	// api users
+	deductBalance *sql.Stmt
+	getBalance    *sql.Stmt
+	getHistorical *sql.Stmt
+	getHistory    *sql.Stmt
+	insertBalance *sql.Stmt // for testing only
+	insertHistory *sql.Stmt
+	redactHistory *sql.Stmt
 }
 
 func OpenDB(fpath string) (*DB, error) {
@@ -49,6 +58,7 @@ func OpenDB(fpath string) (*DB, error) {
 	}
 
 	_, err = sqlDB.Exec(`
+		pragma foreign_keys = on;
 		create table if not exists purchase (
 			id          text not null primary key,
 			access_key  text not null,
@@ -80,16 +90,19 @@ func OpenDB(fpath string) (*DB, error) {
 			countrycode    text not null,
 			b2bvatid       text not null
 		);
-		create table if not exists api_customer (
-			id      text primary key,
+		create table if not exists api_balance (
+			user    text primary key,
 			balance int  not null
 		);
 		create table if not exists api_history (
-			date    text not null,
-			nonce   text not null,
-			variant text not null,
-			payload text not null,
-			price   int  not null
+			user     text not null,
+			date     text not null,
+			nonce    text not null,
+			stock_id text not null,
+			payload  text not null,
+			price    int  not null,
+			primary key(user, nonce),
+			foreign key(user) references api_balance(user)
 		);
 	`)
 	if err != nil {
@@ -163,6 +176,15 @@ func OpenDB(fpath string) (*DB, error) {
 		from vat_log
 		where deliverydate >= ?`)
 	db.insertSale = mustPrepare("insert into vat_log (purchase, deliverydate, variant, amount, itemprice, countrycode, b2bvatid) values (?, ?, ?, ?, ?, ?, ?)")
+
+	// api
+	db.deductBalance = mustPrepare("update api_balance set balance = balance - ? where user = ?")
+	db.getBalance = mustPrepare("select balance from api_balance where user = ?")
+	db.getHistorical = mustPrepare("select stock_id, payload from api_history where user = ? and nonce = ?")
+	db.getHistory = mustPrepare("select date, nonce, stock_id, price from api_history where user = ? order by date asc")
+	db.insertBalance = mustPrepare("insert into api_balance (user, balance) values (?, ?)")
+	db.insertHistory = mustPrepare("insert into api_history (user, date, nonce, stock_id, payload, price) values (?, ?, ?, ?, ?, ?)")
+	db.redactHistory = mustPrepare("update api_history set payload = ? where date < ?") // for all users
 
 	return db, nil
 }
@@ -440,4 +462,94 @@ func (db *DB) GetSales(minDate string) ([]digitalgoods.Sale, error) {
 		sales = append(sales, sale)
 	}
 	return sales, nil
+}
+
+func (db *DB) APIBalance(username string) (int, error) {
+	var balance int
+	return balance, db.getBalance.QueryRow(username).Scan(&balance)
+}
+
+func (db *DB) APIHistory(username string) ([]digitalgoods.HistoryItem, error) {
+	rows, err := db.getHistory.Query(username)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+
+	var history []digitalgoods.HistoryItem
+	for rows.Next() {
+		var item digitalgoods.HistoryItem
+		if err := rows.Scan(&item.Date, &item.Nonce, &item.Product, &item.Price); err != nil {
+			return nil, err
+		}
+		history = append(history, item)
+	}
+	return history, nil
+}
+
+// for testing only
+func (db *DB) APIInsertBalance(username string, balance int) error {
+	_, err := db.insertBalance.Exec(username, balance)
+	return err
+}
+
+// no TOCTOU because SQLite transactions are SERIALIZABLE
+func (db *DB) APIPurchase(username, stockID, nonce string, price int) (string, error) {
+	tx, err := db.sqlDB.Begin()
+	if err != nil {
+		return "", err
+	}
+	defer tx.Rollback() // no effect if tx has been committed
+
+	// check history
+	var histPayload string
+	var histStockID string
+	if err := tx.Stmt(db.getHistorical).QueryRow(username, nonce).Scan(&histStockID, &histPayload); err == nil {
+		if histStockID == stockID {
+			return histPayload, nil // row with nonce and correct product found
+		} else {
+			return "", digitalgoods.ErrNonceMismatch // nonce was for different product
+		}
+	} else if err != sql.ErrNoRows {
+		return "", err // other error
+	}
+
+	// check balance
+	var balance int
+	if err := tx.Stmt(db.getBalance).QueryRow(username).Scan(&balance); err != nil {
+		return "", err
+	}
+	if balance < price {
+		return "", digitalgoods.ErrLowBalance
+	}
+
+	// take from stock
+	var payload string
+	if err := tx.Stmt(db.getFromStock).QueryRow(stockID, 1).Scan(&payload); err != nil {
+		return "", err // stock empty or other error
+	}
+
+	// delete from stock
+	if _, err := tx.Stmt(db.deleteFromStock).Exec(payload); err != nil {
+		return "", err
+	}
+
+	// add to history
+	date := time.Now().Format(time.DateOnly) // correct date format is important, else it might be redacted too soon or too late
+	if _, err := tx.Stmt(db.insertHistory).Exec(username, date, nonce, stockID, payload, price); err != nil {
+		return "", err // rollback, don't return payload
+	}
+
+	// deduct balance
+	if _, err := tx.Stmt(db.deductBalance).Exec(price, username); err != nil {
+		return "", err
+	}
+
+	log.Printf("[api] delivering %s", stockID)
+
+	if err := tx.Commit(); err != nil {
+		return "", err // probably rollback, don't return payload
+	}
+
+	return payload, nil
 }

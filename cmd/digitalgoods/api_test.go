@@ -8,13 +8,18 @@ import (
 	"io"
 	"net/http"
 	"net/http/httptest"
+	"os"
 	"testing"
 	"time"
 
 	"github.com/dys2p/digitalgoods"
+	"github.com/dys2p/digitalgoods/db"
 )
 
 var (
+	dbDir, _ = os.MkdirTemp("", "digitalgoods-api-test-")
+	today    = time.Now().Format("2006-01-02")
+
 	apiHost    = "http://127.0.0.1:9004"
 	username   = "demo_user"
 	keypair, _ = base64.StdEncoding.DecodeString("4Fv7FdH92L0iO8jEbI6fvDyP9Yk6TcEXhZ77cEV2ljL7ope1S3TSy75kaZKoK0qlb3JsDoiYTGTgAfohGQpPOg==") // ed25519 keypair, base64-encoded
@@ -51,6 +56,77 @@ func TestDemoAPI(t *testing.T) {
 		{username, keypair, "POST", "/v1/demo/order/my_product/2", http.StatusOK, "34CD-56EF-78GH-12AB"},
 		{username, keypair, "POST", "/v1/demo/order/my_product/3", http.StatusOK, "56EF-78GH-12AB-34CD"},
 		{username, keypair, "POST", "/v1/demo/order/my_product/4", http.StatusOK, "78GH-12AB-34CD-56EF"}, // unknown nonce
+	}
+
+	for i, test := range tests {
+		request, err := makeRequest(test.username, test.keypair, test.requestMethod, apiHost, test.requestPath, nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		request.RequestURI = test.requestPath // test calls handler directly, so we have to set RequestURI manually
+
+		recorder := httptest.NewRecorder()
+		handler(recorder, request)
+		body, _ := io.ReadAll(recorder.Result().Body)
+		if gotStatus := recorder.Result().StatusCode; gotStatus != test.wantStatus {
+			t.Fatalf("[test %d] got status %d, want %d [%s]", i, gotStatus, test.wantStatus, string(body))
+		}
+		if gotBody := string(body); gotBody != test.wantBody {
+			t.Fatalf("[test %d] got body %s, want %s", i, gotBody, test.wantBody)
+		}
+	}
+}
+
+func TestLiveAPI(t *testing.T) {
+	database, err := db.OpenDB(dbDir + "/live.sqlite3")
+	if err != nil {
+		t.Fatal(err)
+	}
+	database.AddToStock("my_product", "ABCD-0001")
+	database.AddToStock("my_product", "ABCD-0002")
+	database.AddToStock("my_product", "ABCD-0003")
+	database.AddToStock("my_product", "ABCD-0004")
+	database.APIInsertBalance("demo_user", 4200)
+	database.APIInsertBalance("other", 4200)
+
+	shop := &Shop{
+		APIUsers: map[string]digitalgoods.User{
+			username: {
+				Pubkey: pubkey,
+				Products: map[string]int{
+					"my_product": 1200,
+					"other_prod": 9600,
+				},
+			},
+		},
+		Database: database,
+	}
+	handler := shop.MakeAPIHandler()
+
+	var tests = []struct {
+		username      string
+		keypair       ed25519.PrivateKey
+		requestMethod string
+		requestPath   string
+		wantStatus    int
+		wantBody      string
+	}{
+		{"unknown", keypair, "GET", "/v1/live/balance", http.StatusUnauthorized, "X-Signature could not be verified"},     // unknown user
+		{"other", keypair, "GET", "/v1/live/balance", http.StatusUnauthorized, "X-Signature could not be verified"},       // wrong key
+		{username, otherKeypair, "GET", "/v1/live/balance", http.StatusUnauthorized, "X-Signature could not be verified"}, // wrong key
+		{username, keypair, "GET", "/v1/live/balance", http.StatusOK, "4200"},
+		{username, keypair, "GET", "/v1/live/history", http.StatusOK, "[]"},
+		{username, keypair, "POST", "/v1/live/order/unknown_pr/1", http.StatusNotFound, "product not found or not enabled"},
+		{username, keypair, "POST", "/v1/live/order/my_product/1", http.StatusOK, "ABCD-0001"},
+		{username, keypair, "POST", "/v1/live/order/my_product/1", http.StatusOK, "ABCD-0001"}, // reuse nonce
+		{username, keypair, "POST", "/v1/live/order/other_prod/1", http.StatusConflict, ""},    // reuse nonce, but with wrong product
+		{username, keypair, "GET", "/v1/live/balance", http.StatusOK, "3000"},
+		{username, keypair, "POST", "/v1/live/order/my_product/2", http.StatusOK, "ABCD-0002"},
+		{username, keypair, "POST", "/v1/live/order/my_product/3", http.StatusOK, "ABCD-0003"},
+		{username, keypair, "GET", "/v1/live/balance", http.StatusOK, "600"},
+		{username, keypair, "POST", "/v1/live/order/my_product/4", http.StatusPaymentRequired, ""},
+		{username, keypair, "GET", "/v1/live/balance", http.StatusOK, "600"},
+		{username, keypair, "GET", "/v1/live/history", http.StatusOK, `[{"date":"` + today + `","nonce":"1","product":"my_product","price":1200},{"date":"` + today + `","nonce":"2","product":"my_product","price":1200},{"date":"` + today + `","nonce":"3","product":"my_product","price":1200}]`},
 	}
 
 	for i, test := range tests {

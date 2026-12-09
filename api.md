@@ -6,13 +6,14 @@ The API is available for approved business customers only.
 * `GET /v1/demo/balance`
   * returns the balance of your account in Euro cents as an integer, e. g. `4200`
 * `GET /v1/demo/history`
-  * returns a JSON array of objects, e. g.: `[{"date":"yyyy-mm-dd","nonce":"used-nonce","variant":"mullvad6","payload":"12AB-34CD-56EF-78GH"}, ...]`
+  * returns a JSON array of objects, e. g.: `[{"date":"yyyy-mm-dd","nonce":"nonce-used","variant":"mullvad6","payload":"12AB-34CD-56EF-78GH"}, ...]`
   * delivered voucher codes (`payload`) are redacted after 72 hours
 * `POST /v1/demo/order/{product}/{nonce}`
   * returns the voucher code as a string, e. g. `12AB-34CD-56EF-78GH`
   * new nonce purchases a new voucher code
   * re-use nonce within 72 hours returns the old voucher code which had already been delivered
   * re-use nonce after 72 hours returns HTTP status 409 ("conflict")
+  * re-use nonce with other product returns HTTP status 409 ("conflict")
 
 Each request must have these HTTP headers:
 
