@@ -6,8 +6,6 @@ import (
 	"errors"
 	"fmt"
 	"log"
-	"os"
-	"path/filepath"
 	"time"
 
 	"github.com/dys2p/digitalgoods"
@@ -43,9 +41,9 @@ type DB struct {
 	insertSale *sql.Stmt
 }
 
-func OpenDB() (*DB, error) {
+func OpenDB(fpath string) (*DB, error) {
 
-	var sqlDB, err = sql.Open("sqlite3", filepath.Join(os.Getenv("STATE_DIRECTORY"), "digitalgoods.sqlite3?_busy_timeout=10000&_journal=WAL&_sync=NORMAL&cache=shared"))
+	var sqlDB, err = sql.Open("sqlite3", fpath+"?_busy_timeout=10000&_journal=WAL&_sync=NORMAL&cache=shared")
 	if err != nil {
 		return nil, err
 	}

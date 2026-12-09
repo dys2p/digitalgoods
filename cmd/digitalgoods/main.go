@@ -79,7 +79,7 @@ func main() {
 	flag.Parse()
 
 	// order db
-	database, err := db.OpenDB()
+	database, err := db.OpenDB(filepath.Join(os.Getenv("STATE_DIRECTORY"), "digitalgoods.sqlite3"))
 	if err != nil {
 		log.Printf("error opening database: %v", err)
 		return
