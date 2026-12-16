@@ -39,23 +39,25 @@
 							{{end}}
 							<p class="my-2">{{.TranslateAbout $.Lang}} {{.TranslateHowto $.Lang}} {{.TranslateLegal $.Lang}}</p>
 							{{range .Variants}}
-								<!-- breakpoint: sm -->
-								<div class="d-sm-flex border-top align-items-center justify-content-between {{if .BorderTop}}border-2 border-dark{{end}}">
-									<div class="py-1 pe-sm-3">{{.NameHTML}}</div>
-									<div class="pb-1 pb-sm-0 d-flex justify-content-end">
-										<div>
-											<div class="input-group flex-nowrap py-1">
-												<span   onclick="addToValue('qty-{{$article.ID}}-{{.ID}}', -1)" class="input-group-text">{{FmtEuro (call $.Price .)}}</span>
-												<button onclick="addToValue('qty-{{$article.ID}}-{{.ID}}', -1)" class="btn border bg-body-tertiary" type="button">–</button>
-												<input class="form-control flex-grow-0 text-end d-hide-spinner" name="{{$article.ID}}-{{.ID}}" id="qty-{{$article.ID}}-{{.ID}}" type="number" min="0" value="{{$.Cart.Get $article.ID .ID}}" style="width: calc(1.5rem + 3ch)">
-												<button onclick="addToValue('qty-{{$article.ID}}-{{.ID}}', 1)" class="btn border bg-body-tertiary" type="button">+</button>
-												<span   onclick="addToValue('qty-{{$article.ID}}-{{.ID}}', 1)" class="input-group-text">
-													<span class="d-inline-block" style="min-width: 2ch">{{$.Stock.Frontend .StockID}}</span>&nbsp;{{$.Tr "in stock"}}
-												</span>
+								{{if not .Hide}}
+									<!-- breakpoint: sm -->
+									<div class="d-sm-flex border-top align-items-center justify-content-between {{if .BorderTop}}border-2 border-dark{{end}}">
+										<div class="py-1 pe-sm-3">{{.NameHTML}}</div>
+										<div class="pb-1 pb-sm-0 d-flex justify-content-end">
+											<div>
+												<div class="input-group flex-nowrap py-1">
+													<span   onclick="addToValue('qty-{{$article.ID}}-{{.ID}}', -1)" class="input-group-text">{{FmtEuro (call $.Price .)}}</span>
+													<button onclick="addToValue('qty-{{$article.ID}}-{{.ID}}', -1)" class="btn border bg-body-tertiary" type="button">–</button>
+													<input class="form-control flex-grow-0 text-end d-hide-spinner" name="{{$article.ID}}-{{.ID}}" id="qty-{{$article.ID}}-{{.ID}}" type="number" min="0" value="{{$.Cart.Get $article.ID .ID}}" style="width: calc(1.5rem + 3ch)">
+													<button onclick="addToValue('qty-{{$article.ID}}-{{.ID}}', 1)" class="btn border bg-body-tertiary" type="button">+</button>
+													<span   onclick="addToValue('qty-{{$article.ID}}-{{.ID}}', 1)" class="input-group-text">
+														<span class="d-inline-block" style="min-width: 2ch">{{$.Stock.Frontend .StockID}}</span>&nbsp;{{$.Tr "in stock"}}
+													</span>
+												</div>
 											</div>
 										</div>
 									</div>
-								</div>
+								{{end}}
 							{{end}}
 						</details>
 					</div>

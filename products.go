@@ -32,6 +32,7 @@ type Variant struct {
 	OptionalStockID string // same stock for multiple variants
 	Price           int    // euro cents
 	BorderTop       bool
+	Hide            bool
 	WarnStock       int
 }
 
@@ -119,6 +120,7 @@ func (catalog Catalog) Articles() iter.Seq[Article] {
 }
 
 // assumes that catalog contains every article exactly once
+// TODO custom catalog type for this and order.html?
 func (catalog Catalog) Products() []productfeed.Product {
 	var products []productfeed.Product
 	for _, category := range catalog {
@@ -128,6 +130,10 @@ func (catalog Catalog) Products() []productfeed.Product {
 			}
 
 			for _, variant := range article.Variants {
+				if variant.Hide {
+					continue
+				}
+
 				var imageLink = variant.ImageLink
 				if imageLink == "" {
 					imageLink = article.ImageLink // fallback
