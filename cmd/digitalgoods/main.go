@@ -384,7 +384,8 @@ func (s *Shop) custOrderGet(w http.ResponseWriter, r *http.Request) http.Handler
 
 	availableEUCountries, availableNonEU, err := detect.Countries(r)
 	if err != nil {
-		log.Printf("error detecting countries: %v", err)
+		availableEUCountries = countries.EuropeanUnion
+		availableNonEU = true
 	}
 
 	// overwrite available countries if customer is given
@@ -449,7 +450,8 @@ func (s *Shop) custOrderPost(w http.ResponseWriter, r *http.Request) http.Handle
 
 	availableEUCountries, availableNonEU, err := detect.Countries(r)
 	if err != nil {
-		log.Printf("error detecting countries: %v", err)
+		availableEUCountries = countries.EuropeanUnion
+		availableNonEU = true
 	}
 
 	// overwrite available countries if customer is given
