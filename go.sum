@@ -4,8 +4,8 @@ github.com/alexedwards/scs/sqlite3store v0.0.0-20220216073957-c252878bcf5a h1:5S
 github.com/alexedwards/scs/sqlite3store v0.0.0-20220216073957-c252878bcf5a/go.mod h1:Iyk7S76cxGaiEX/mSYmTZzYehp4KfyylcLaV3OnToss=
 github.com/alexedwards/scs/v2 v2.4.0 h1:XfnMamKnvp1muJVNr1WzikQTclopsBXWZtzz0NBjOK0=
 github.com/alexedwards/scs/v2 v2.4.0/go.mod h1:ToaROZxyKukJKT/xLcVQAChi5k6+Pn1Gvmdl7h3RRj8=
-github.com/dys2p/eco v0.0.0-20261224000445-44bc5fd16241 h1:gX+h9GNADxQJ4+RhgPyQ6GCCwsiDCJLwspODJvk2HyQ=
-github.com/dys2p/eco v0.0.0-20261224000445-44bc5fd16241/go.mod h1:KPGxjpj4MEMKShKeDnrewG9ygN+DbO5Iiis+xUF2F3o=
+github.com/dys2p/eco v0.0.0-20261228221401-fca7e591a764 h1:ilHtISz6dWwR1kg0DHXNC2/KXsBv7fr6+IBbEW5831E=
+github.com/dys2p/eco v0.0.0-20261228221401-fca7e591a764/go.mod h1:KPGxjpj4MEMKShKeDnrewG9ygN+DbO5Iiis+xUF2F3o=
 github.com/dys2p/go-btcpay v0.9.0 h1:3s6mgIV1DrKsb5jOUpI0sIKo7R5fKVhOu/og0O53Vqs=
 github.com/dys2p/go-btcpay v0.9.0/go.mod h1:qxi3rBJRp8L5UMCw1RA8aSUUvEqlHhpegoRxvJhiVBI=
 github.com/dys2p/go-paypal v0.2.3 h1:fJpSx9FiIKf4tfDV+J1qVsQc94oTHeh4T997uiNJ9eU=
@@ -47,6 +47,8 @@ golang.org/x/exp v0.0.0-20230321023759-10a507213a29 h1:ooxPy7fPvB4kwsA2h+iBNHkAb
 golang.org/x/exp v0.0.0-20230321023759-10a507213a29/go.mod h1:CxIveKay+FTh1D0yPZemJVgC/95VzuuOLq5Qi4xnoYc=
 golang.org/x/net v0.59.0 h1:5zfYln+w5XCxwrnMMJPufRgNoXEaGxl0wo5GqPXyues=
 golang.org/x/net v0.59.0/go.mod h1:2DA/G1UfVbCpQPeWTmMPGY7Cs2PkBkwu743bVX5PIVg=
+golang.org/x/sync v0.23.0 h1:KameEIfc1IkluZyXWLn39Wd4tURc6GbCiISGiZm2bQk=
+golang.org/x/sync v0.23.0/go.mod h1:sUUOizhqBxiL6pEWpqNLUiaJn1ShEbZ6BBqskPbjZm0=
 golang.org/x/sys v0.48.0 h1:bbX/i/6MgT9BVLM9RT1thmxL04yeTAhbEz4SyadbXoo=
 golang.org/x/sys v0.48.0/go.mod h1:hNLxWAXmnKAxqDtdwIYC4bM9oQPEecfsnNMuSxOs3og=
 golang.org/x/term v0.46.0 h1:3+OXuTbaKDgwk8jTi3aSLHRlmWqHEUDUtxnbFigO4YE=
